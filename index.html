@@ -55,9 +55,14 @@
               全部期間（2018–2020）
             </span>
           </div>
-          <h1 class="mt-1.5 font-extrabold tracking-tight text-slate-800 truncate hero-main-title">
-            執行摘要 – 銷售報告
-          </h1>
+          <div class="mt-1.5 flex items-baseline gap-3 flex-wrap">
+            <h1 class="font-extrabold tracking-tight text-slate-800 truncate hero-main-title">
+              執行摘要 – 銷售報告
+            </h1>
+            <span class="text-xs sm:text-sm font-semibold px-3 py-0.5 rounded-full bg-white/90 text-slate-700 border border-slate-200/80 shadow-2xs">
+              報告人：班級學號姓名
+            </span>
+          </div>
         </div>
       </div>
 
@@ -78,16 +83,16 @@
 
     <!-- 頂部 KPI 摘要卡 -->
     <section aria-label="核心指標摘要" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-      <div class="pop-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-indigo-500">
+      <div class="pop-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-sky-500">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500">依訂單日期銷售額 (Sales Amount)</div>
         <div id="kpi-sales-amount" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-800">$0.00</div>
-        <div id="kpi-sales-sub" class="mt-1.5 text-xs font-medium text-slate-400">星狀模型事實表即時彙總</div>
+        <div id="kpi-sales-sub" class="mt-1.5 text-xs font-medium text-slate-400">作用中關聯：Sales[OrderDateKey] → Date[DateKey]</div>
       </div>
 
       <div class="pop-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-rose-500">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500">依到期日銷售額 (Sales Amount by Due Date)</div>
         <div id="kpi-due-amount" class="mt-2 text-2xl sm:text-3xl font-extrabold text-rose-600">$0.00</div>
-        <div class="mt-1.5 text-xs font-medium text-slate-400">模擬 USERELATIONSHIP(DueDateKey) 計算</div>
+        <div class="mt-1.5 text-xs font-medium text-slate-400">DAX 量值：USERELATIONSHIP(DueDateKey, DateKey)</div>
       </div>
 
       <div class="pop-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-teal-500">
@@ -131,7 +136,7 @@
         <!-- 上方雙圖表 -->
         <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
-          <!-- 1. 依日期的銷售額趨勢（區域圖） -->
+          <!-- 1. 依日期的銷售額趨勢（雙區域圖：Sales Amount vs Sales Amount by Due Date） -->
           <section class="pop-card rounded-2xl p-5 sm:p-6 flex flex-col min-w-0">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div class="min-w-0">
@@ -139,7 +144,7 @@
                   📈 依會計月份的銷售額趨勢
                 </h2>
                 <p id="trend-chart-subtitle" class="mt-1 text-xs sm:text-sm font-medium text-slate-500">
-                  比較 Sales Amount（訂單日）與 Sales Amount by Due Date（到期日，紅線）
+                  Y 軸同步繪製 <strong class="text-sky-600">Sales Amount</strong>（訂單日）與 <strong class="text-rose-600">Sales Amount by Due Date</strong>（到期日）雙區域面積曲線
                 </p>
               </div>
               <button
@@ -151,7 +156,13 @@
               </button>
             </div>
 
-            <div class="relative w-full h-[290px] sm:h-[320px] mt-3">
+            <!-- DAX 量值公式說明徽章 -->
+            <div class="mt-1 mb-1 px-3 py-2 rounded-xl bg-[#FAF9F7] border border-slate-200/80 text-[11px] font-mono text-slate-600 overflow-x-auto whitespace-nowrap">
+              <span class="font-bold text-rose-600">DAX 量值：</span>
+              Sales Amount by Due Date = CALCULATE(SUM(Sales[Sales Amount]), USERELATIONSHIP(Sales[DueDateKey], 'Date'[DateKey]))
+            </div>
+
+            <div class="relative w-full h-[280px] sm:h-[310px] mt-2">
               <canvas id="salesTrendChart"></canvas>
             </div>
           </section>
@@ -184,7 +195,7 @@
               氣泡大小代表 <strong>Order Quantity</strong>，點擊氣泡可即時篩選國家/地區。
             </p>
 
-            <div class="relative w-full h-[290px] sm:h-[320px] rounded-xl overflow-hidden border border-slate-200/80">
+            <div class="relative w-full h-[305px] sm:h-[335px] rounded-xl overflow-hidden border border-slate-200/80">
               <div id="leaflet-map" class="w-full h-full z-10"></div>
             </div>
           </section>
@@ -253,7 +264,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div class="rounded-2xl p-5 bg-[#FAF9F7] border border-slate-200/70">
-          <div class="text-xs font-bold text-indigo-600 uppercase tracking-wide">① 2019 年 2 月最高銷售日</div>
+          <div class="text-xs font-bold text-sky-600 uppercase tracking-wide">① 2019 年 2 月最高銷售日</div>
           <div class="mt-2 text-lg font-extrabold text-slate-800">2019 年 2 月 25 日</div>
           <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
             單日最高銷售額為 <strong class="text-rose-600">美金 $253,915.47 元</strong>，勾選左側「2019年 → 2月」即可在趨勢圖直接檢視該日波峰。
@@ -324,7 +335,7 @@
   </main>
 
   <footer class="py-5 px-6 text-center text-xs text-slate-400">
-    執行摘要 – 銷售報告 | 2026 Pantone 空氣感柔和白極簡呼吸風格（RWD 跨裝置支援）
+    執行摘要 – 銷售報告 | 報告人：班級學號姓名 | 2026 Pantone 空氣感柔和白極簡呼吸風格
   </footer>
 
 </body>

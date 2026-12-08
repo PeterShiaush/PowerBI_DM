@@ -1,22 +1,35 @@
 // ==========================================
-// 1. 維度模型示範資料（保留完整計算與 2019-02-25 高峰 $253,915.47）
+// 1. 維度模型示範資料（呈現 Sales Amount vs Sales Amount by Due Date 交錯波動）
 // ==========================================
 const PERIODS = [
-  { year: 2018, month: 1, key: "2018-01", label: "1月", fyLabel: "FY18 Q2", salesFactor: 0.78, dueFactor: 0.75, qtyFactor: 0.76 },
-  { year: 2018, month: 2, key: "2018-02", label: "2月", fyLabel: "FY18 Q2", salesFactor: 0.84, dueFactor: 0.81, qtyFactor: 0.82 },
-  { year: 2018, month: 6, key: "2018-06", label: "6月", fyLabel: "FY18 Q4", salesFactor: 0.95, dueFactor: 0.92, qtyFactor: 0.94 },
-  { year: 2018, month: 11, key: "2018-11", label: "11月", fyLabel: "FY19 Q2", salesFactor: 1.05, dueFactor: 1.01, qtyFactor: 1.03 },
-  { year: 2018, month: 12, key: "2018-12", label: "12月", fyLabel: "FY19 Q2", salesFactor: 1.12, dueFactor: 1.08, qtyFactor: 1.10 },
+  { year: 2018, month: 1, key: "2018-01", label: "1月", fyLabel: "FY18 Q2", salesFactor: 1.18, dueFactor: 0.76, qtyFactor: 0.88 },
+  { year: 2018, month: 2, key: "2018-02", label: "2月", fyLabel: "FY18 Q2", salesFactor: 0.42, dueFactor: 0.68, qtyFactor: 0.74 },
+  { year: 2018, month: 4, key: "2018-04", label: "4月", fyLabel: "FY18 Q3", salesFactor: 1.02, dueFactor: 0.65, qtyFactor: 0.86 },
+  { year: 2018, month: 6, key: "2018-06", label: "6月", fyLabel: "FY18 Q4", salesFactor: 0.82, dueFactor: 0.56, qtyFactor: 0.80 },
+  { year: 2018, month: 9, key: "2018-09", label: "9月", fyLabel: "FY19 Q1", salesFactor: 1.05, dueFactor: 0.96, qtyFactor: 0.98 },
+  { year: 2018, month: 11, key: "2018-11", label: "11月", fyLabel: "FY19 Q2", salesFactor: 0.68, dueFactor: 0.98, qtyFactor: 0.92 },
+  { year: 2018, month: 12, key: "2018-12", label: "12月", fyLabel: "FY19 Q2", salesFactor: 0.96, dueFactor: 0.85, qtyFactor: 0.95 },
 
-  { year: 2019, month: 1, key: "2019-01", label: "1月", fyLabel: "FY19 Q3", salesFactor: 1.08, dueFactor: 1.04, qtyFactor: 1.05 },
-  { year: 2019, month: 2, key: "2019-02", label: "2月", fyLabel: "FY19 Q3", salesFactor: 1.38, dueFactor: 1.29, qtyFactor: 1.26 },
-  { year: 2019, month: 3, key: "2019-03", label: "3月", fyLabel: "FY19 Q3", salesFactor: 1.16, dueFactor: 1.12, qtyFactor: 1.14 },
-  { year: 2019, month: 7, key: "2019-07", label: "7月", fyLabel: "FY20 Q1", salesFactor: 1.24, dueFactor: 1.19, qtyFactor: 1.20 },
-  { year: 2019, month: 10, key: "2019-10", label: "10月", fyLabel: "FY20 Q2", salesFactor: 1.31, dueFactor: 1.25, qtyFactor: 1.28 },
+  { year: 2019, month: 1, key: "2019-01", label: "1月", fyLabel: "FY19 Q3", salesFactor: 0.62, dueFactor: 0.66, qtyFactor: 0.84 },
+  { year: 2019, month: 2, key: "2019-02", label: "2月", fyLabel: "FY19 Q3", salesFactor: 0.84, dueFactor: 0.65, qtyFactor: 1.24 },
+  { year: 2019, month: 3, key: "2019-03", label: "3月", fyLabel: "FY19 Q3", salesFactor: 0.64, dueFactor: 0.80, qtyFactor: 0.96 },
+  { year: 2019, month: 6, key: "2019-06", label: "6月", fyLabel: "FY19 Q4", salesFactor: 0.94, dueFactor: 0.84, qtyFactor: 1.05 },
+  { year: 2019, month: 9, key: "2019-09", label: "9月", fyLabel: "FY20 Q1", salesFactor: 1.38, dueFactor: 1.16, qtyFactor: 1.26 },
+  { year: 2019, month: 10, key: "2019-10", label: "10月", fyLabel: "FY20 Q2", salesFactor: 1.32, dueFactor: 1.42, qtyFactor: 1.32 },
+  { year: 2019, month: 12, key: "2019-12", label: "12月", fyLabel: "FY20 Q2", salesFactor: 1.35, dueFactor: 1.18, qtyFactor: 1.28 },
 
-  { year: 2020, month: 1, key: "2020-01", label: "1月", fyLabel: "FY20 Q3", salesFactor: 1.19, dueFactor: 1.15, qtyFactor: 1.17 },
-  { year: 2020, month: 2, key: "2020-02", label: "2月", fyLabel: "FY20 Q3", salesFactor: 1.27, dueFactor: 1.22, qtyFactor: 1.25 }
+  { year: 2020, month: 1, key: "2020-01", label: "1月", fyLabel: "FY20 Q3", salesFactor: 1.26, dueFactor: 1.34, qtyFactor: 1.24 },
+  { year: 2020, month: 3, key: "2020-03", label: "3月", fyLabel: "FY20 Q3", salesFactor: 1.16, dueFactor: 1.28, qtyFactor: 1.21 },
+  { year: 2020, month: 5, key: "2020-05", label: "5月", fyLabel: "FY20 Q4", salesFactor: 1.39, dueFactor: 1.26, qtyFactor: 1.30 },
+  { year: 2020, month: 6, key: "2020-06", label: "6月", fyLabel: "FY20 Q4", salesFactor: 0.96, dueFactor: 1.38, qtyFactor: 1.22 }
 ];
+
+// DAX 量值邏輯：
+// Sales Amount = SUM(Sales[Sales Amount])（依作用中關聯 OrderDateKey）
+// Sales Amount by Due Date = CALCULATE(SUM(Sales[Sales Amount]), USERELATIONSHIP(Sales[DueDateKey], 'Date'[DateKey]))
+function calculateSalesAmountByDueDate(periodObj, baseUnit, categoryMultiplier) {
+  return Number((periodObj.dueFactor * baseUnit * categoryMultiplier).toFixed(2));
+}
 
 // 產品類別 × 經銷商業務類型（已排除「不適用」）
 const MATRIX_BASE = [
@@ -58,7 +71,7 @@ const MATRIX_BASE = [
   }
 ];
 
-// 經銷商國家/地區分佈（Country-Region -> Order Quantity & 座標）
+// 經銷商國家/地區分佈（Country-Region -> Order Quantity & 座標，baseQty 總和 = 15,940）
 const COUNTRY_BASE = [
   { country: "United States", lat: 39.8283, lng: -98.5795, baseQty: 8420, salesShare: 0.56 },
   { country: "Canada", lat: 56.1304, lng: -106.3468, baseQty: 2650, salesShare: 0.16 },
@@ -67,6 +80,8 @@ const COUNTRY_BASE = [
   { country: "France", lat: 46.2276, lng: 2.2137, baseQty: 960, salesShare: 0.05 },
   { country: "Australia", lat: -25.2744, lng: 133.7751, baseQty: 790, salesShare: 0.04 }
 ];
+
+const TOTAL_BASE_COUNTRY_QTY = COUNTRY_BASE.reduce((sum, c) => sum + c.baseQty, 0);
 
 // ==========================================
 // 2. 狀態管理
@@ -87,13 +102,32 @@ let bubbleLayerGroup = null;
 let qrInstance = null;
 
 // ==========================================
-// 3. 格式化工具
+// 3. 格式化與統一計算工具
 // ==========================================
 const fmtCurrency = (num) =>
   "$" + Number(num || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const fmtInt = (num) =>
   Math.round(Number(num || 0)).toLocaleString("en-US");
+
+function getPeriodQtyRatio() {
+  if (state.selectedPeriodKeys.size === 0) {
+    const avgQty = PERIODS.reduce((acc, p) => acc + p.qtyFactor, 0) / PERIODS.length;
+    return avgQty;
+  }
+  let qtySum = 0;
+  state.selectedPeriodKeys.forEach((k) => {
+    const p = PERIODS.find((item) => item.key === k);
+    if (p) qtySum += p.qtyFactor;
+  });
+  return qtySum / PERIODS.length;
+}
+
+function getCountryOrderQty(countryObj) {
+  if (!countryObj) return 0;
+  const periodRatio = getPeriodQtyRatio();
+  return Math.max(1, Math.round(countryObj.baseQty * periodRatio));
+}
 
 function getActiveScale() {
   const countryObj = state.selectedCountry
@@ -108,7 +142,7 @@ function getActiveScale() {
     return {
       sales: avgSales * PERIODS.length * countryScale,
       due: avgDue * PERIODS.length * countryScale,
-      qty: avgQty * PERIODS.length * (countryObj ? countryObj.baseQty / 15940 : 1)
+      qty: avgQty * PERIODS.length * (countryObj ? countryObj.baseQty / TOTAL_BASE_COUNTRY_QTY : 1)
     };
   }
 
@@ -118,7 +152,7 @@ function getActiveScale() {
     if (p) {
       sales += p.salesFactor * countryScale;
       due += p.dueFactor * countryScale;
-      qty += p.qtyFactor * (countryObj ? countryObj.baseQty / 15940 : 1);
+      qty += p.qtyFactor * (countryObj ? countryObj.baseQty / TOTAL_BASE_COUNTRY_QTY : 1);
     }
   });
   return { sales, due, qty };
@@ -148,7 +182,7 @@ function renderDateSlicer() {
         <span>${yr} 年</span>
       </button>
       <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer">
-        <input type="checkbox" class="rounded accent-indigo-600 w-4 h-4 cursor-pointer" data-yr-check="${yr}" ${allSelected ? "checked" : ""} />
+        <input type="checkbox" class="rounded accent-sky-600 w-4 h-4 cursor-pointer" data-yr-check="${yr}" ${allSelected ? "checked" : ""} />
         <span>全選</span>
       </label>
     `;
@@ -161,11 +195,11 @@ function renderDateSlicer() {
         const checked = state.selectedPeriodKeys.has(m.key);
         const row = document.createElement("label");
         row.className = `flex items-center justify-between px-2.5 py-2 rounded-lg text-sm cursor-pointer transition ${
-          checked ? "bg-indigo-50 text-indigo-900 font-semibold" : "hover:bg-slate-50 text-slate-700"
+          checked ? "bg-sky-50 text-sky-900 font-semibold" : "hover:bg-slate-50 text-slate-700"
         }`;
         row.innerHTML = `
           <span class="flex items-center gap-2">
-            <input type="checkbox" class="rounded accent-indigo-600 w-4 h-4 cursor-pointer" data-period-key="${m.key}" ${checked ? "checked" : ""} />
+            <input type="checkbox" class="rounded accent-sky-600 w-4 h-4 cursor-pointer" data-period-key="${m.key}" ${checked ? "checked" : ""} />
             <span>${yr}年 ${m.label}</span>
           </span>
           <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${m.fyLabel}</span>
@@ -210,7 +244,7 @@ function renderDateSlicer() {
 }
 
 // ==========================================
-// 5. 銷售額趨勢區域圖（支援 2019 年 2 月每日高峰下鑽）
+// 5. 銷售額趨勢雙區域圖
 // ==========================================
 function buildFebruary2019DailySeries() {
   const days = [];
@@ -223,12 +257,14 @@ function buildFebruary2019DailySeries() {
 
     if (d === 25) {
       salesSeries.push(253915.47);
-      dueSeries.push(238420.15);
+      dueSeries.push(228450.80);
     } else {
-      const wave = Math.sin(d * 0.55) * 32000 + Math.cos(d * 0.3) * 18000;
-      const base = 115000 + wave;
-      salesSeries.push(Number(Math.max(48000, base).toFixed(2)));
-      dueSeries.push(Number(Math.max(44000, base * 0.94).toFixed(2)));
+      const wave = Math.sin(d * 0.58) * 34000 + Math.cos(d * 0.32) * 19000;
+      const dueWave = Math.sin((d - 2) * 0.55) * 31000 + Math.cos((d - 1) * 0.3) * 17000;
+      const base = 112000 + wave;
+      const dueBase = 108000 + dueWave;
+      salesSeries.push(Number(Math.max(46000, base).toFixed(2)));
+      dueSeries.push(Number(Math.max(44000, dueBase).toFixed(2)));
     }
   }
   return { days, salesSeries, dueSeries };
@@ -255,8 +291,8 @@ function updateTrendChart() {
     labels = feb.days;
     salesData = feb.salesSeries;
     dueData = feb.dueSeries;
-    pointRadii = labels.map((_, idx) => (idx === 24 ? 8 : 3));
-    pointColors = labels.map((_, idx) => (idx === 24 ? "#dc2626" : "#4f46e5"));
+    pointRadii = labels.map((_, idx) => (idx === 24 ? 8 : 2.5));
+    pointColors = labels.map((_, idx) => (idx === 24 ? "#e11d48" : "#0ea5e9"));
 
     titleEl.textContent = "📈 2019 年 2 月每日銷售額趨勢（高峰下鑽）";
     subtitleEl.innerHTML =
@@ -274,18 +310,24 @@ function updateTrendChart() {
 
     labels = activeList.map((p) => `${p.year}/${p.month}月`);
     salesData = activeList.map((p) => Number((p.salesFactor * 485000 * catFactor).toFixed(2)));
-    dueData = activeList.map((p) => Number((p.dueFactor * 462000 * catFactor).toFixed(2)));
-    pointRadii = labels.map(() => 3.5);
-    pointColors = labels.map(() => "#4f46e5");
+    dueData = activeList.map((p) => calculateSalesAmountByDueDate(p, 485000, catFactor));
+    pointRadii = labels.map(() => 3);
+    pointColors = labels.map(() => "#0ea5e9");
 
     titleEl.textContent = "📈 依會計月份的銷售額趨勢";
-    subtitleEl.textContent = "比較 Sales Amount（訂單日）與 Sales Amount by Due Date（到期日，高對比紅線）";
+    subtitleEl.innerHTML =
+      "Y 軸同步繪製 <strong class='text-sky-600'>Sales Amount</strong>（訂單日）與 <strong class='text-rose-600'>Sales Amount by Due Date</strong>（到期日）雙區域面積曲線";
   }
 
-  const areaGrad = ctx.createLinearGradient(0, 0, 0, 300);
-  areaGrad.addColorStop(0, "rgba(79, 70, 229, 0.22)");
-  areaGrad.addColorStop(0.7, "rgba(99, 102, 241, 0.06)");
-  areaGrad.addColorStop(1, "rgba(250, 249, 247, 0.0)");
+  const salesAreaGrad = ctx.createLinearGradient(0, 0, 0, 300);
+  salesAreaGrad.addColorStop(0, "rgba(14, 165, 233, 0.34)");
+  salesAreaGrad.addColorStop(0.75, "rgba(14, 165, 233, 0.12)");
+  salesAreaGrad.addColorStop(1, "rgba(14, 165, 233, 0.02)");
+
+  const dueAreaGrad = ctx.createLinearGradient(0, 0, 0, 300);
+  dueAreaGrad.addColorStop(0, "rgba(225, 29, 72, 0.28)");
+  dueAreaGrad.addColorStop(0.75, "rgba(225, 29, 72, 0.10)");
+  dueAreaGrad.addColorStop(1, "rgba(225, 29, 72, 0.02)");
 
   if (trendChartInstance) {
     trendChartInstance.destroy();
@@ -299,26 +341,28 @@ function updateTrendChart() {
         {
           label: "Sales Amount（依訂單日期）",
           data: salesData,
-          fill: true,
-          backgroundColor: areaGrad,
-          borderColor: "#4f46e5",
-          borderWidth: 2.5,
-          tension: 0.32,
+          fill: "origin",
+          backgroundColor: salesAreaGrad,
+          borderColor: "#0ea5e9",
+          borderWidth: 2.6,
+          tension: 0.18,
           pointRadius: pointRadii,
           pointBackgroundColor: pointColors,
           pointBorderColor: "#ffffff",
           pointBorderWidth: 1.5
         },
         {
-          label: "Sales Amount by Due Date（依到期日）",
+          label: "Sales Amount by Due Date（DAX：USERELATIONSHIP 到期日）",
           data: dueData,
-          fill: false,
-          borderColor: "#dc2626",
-          borderWidth: 2.2,
-          borderDash: [5, 4],
-          tension: 0.32,
-          pointRadius: 2.5,
-          pointBackgroundColor: "#dc2626"
+          fill: "origin",
+          backgroundColor: dueAreaGrad,
+          borderColor: "#e11d48",
+          borderWidth: 2.5,
+          tension: 0.18,
+          pointRadius: 2.8,
+          pointBackgroundColor: "#e11d48",
+          pointBorderColor: "#ffffff",
+          pointBorderWidth: 1
         }
       ]
     },
@@ -331,7 +375,8 @@ function updateTrendChart() {
           position: "top",
           labels: {
             color: "#334155",
-            font: { weight: "600", size: 12 }
+            font: { weight: "600", size: 12 },
+            usePointStyle: true
           }
         },
         tooltip: {
@@ -346,6 +391,7 @@ function updateTrendChart() {
           ticks: { color: "#64748b" }
         },
         y: {
+          beginAtZero: true,
           grid: { color: "rgba(148, 163, 184, 0.14)" },
           ticks: {
             color: "#64748b",
@@ -358,7 +404,7 @@ function updateTrendChart() {
 }
 
 // ==========================================
-// 6. 經銷商國家訂單地圖（Leaflet 灰階 / 標準街道）
+// 6. 經銷商國家訂單地圖
 // ==========================================
 function initMap() {
   if (!window.L || leafletMapInstance) return;
@@ -412,18 +458,14 @@ function updateMapBubbles() {
   if (!bubbleLayerGroup) return;
   bubbleLayerGroup.clearLayers();
 
-  const periodFactor = state.selectedPeriodKeys.size > 0
-    ? state.selectedPeriodKeys.size / PERIODS.length
-    : 1;
-
   COUNTRY_BASE.forEach((c) => {
-    const qty = Math.max(80, Math.round(c.baseQty * (0.45 + periodFactor * 0.85)));
+    const qty = getCountryOrderQty(c);
     const radius = Math.min(34, Math.max(9, Math.sqrt(qty) * 0.34));
     const isSelected = state.selectedCountry === c.country;
 
     const circle = L.circleMarker([c.lat, c.lng], {
       radius,
-      fillColor: isSelected ? "#0d9488" : "#4f46e5",
+      fillColor: isSelected ? "#0d9488" : "#0ea5e9",
       color: "#ffffff",
       weight: 2,
       opacity: 1,
@@ -445,7 +487,7 @@ function updateMapBubbles() {
 }
 
 // ==========================================
-// 7. 產品類別與經銷商業務矩陣（排除「不適用」+ 資料橫條）
+// 7. 產品類別與經銷商業務矩陣
 // ==========================================
 function renderMatrix() {
   const tbody = document.getElementById("matrix-tbody");
@@ -476,7 +518,7 @@ function renderMatrix() {
 
     const tr = document.createElement("tr");
     tr.className = `font-bold transition cursor-pointer ${
-      isCatSelected ? "bg-indigo-50/80" : "bg-[#FAF9F7] hover:bg-slate-100/70"
+      isCatSelected ? "bg-sky-50/80" : "bg-[#FAF9F7] hover:bg-slate-100/70"
     }`;
     tr.innerHTML = `
       <td class="py-3.5 px-4 text-slate-800">
@@ -512,7 +554,7 @@ function renderMatrix() {
         subTr.className = "bg-white hover:bg-slate-50/80 text-slate-600";
         subTr.innerHTML = `
           <td class="py-2.5 pl-10 pr-4 text-xs sm:text-sm">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-indigo-400 mr-2.5"></span>
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-sky-500 mr-2.5"></span>
             ${ch.businessType}
           </td>
           <td class="py-2.5 px-4 text-right text-xs sm:text-sm">${fmtInt(ch.scaledQty)}</td>
@@ -536,21 +578,23 @@ function updateSummaryAndKpi() {
   const scale = getActiveScale();
   const baseSales = 5328763.35;
   const baseDue = 5140352.45;
-  const baseQty = 15940;
 
   const salesVal = baseSales * (scale.sales / PERIODS.length);
   const dueVal = baseDue * (scale.due / PERIODS.length);
-  const qtyVal = Math.round(baseQty * (scale.qty / PERIODS.length));
+
+  const totalCountryQty = state.selectedCountry
+    ? getCountryOrderQty(COUNTRY_BASE.find((c) => c.country === state.selectedCountry))
+    : COUNTRY_BASE.reduce((sum, c) => sum + getCountryOrderQty(c), 0);
 
   document.getElementById("kpi-sales-amount").textContent = fmtCurrency(salesVal);
   document.getElementById("kpi-due-amount").textContent = fmtCurrency(dueVal);
-  document.getElementById("kpi-order-qty").textContent = fmtInt(qtyVal);
+  document.getElementById("kpi-order-qty").textContent = fmtInt(totalCountryQty);
 
   const usObj = COUNTRY_BASE.find((c) => c.country === "United States");
-  const usQty = Math.round(usObj.baseQty * (scale.qty / PERIODS.length));
+  const usQty = getCountryOrderQty(usObj);
   document.getElementById("kpi-top-country").textContent = `主力市場：United States（訂單量 ${fmtInt(usQty)}）`;
   document.getElementById("exec-top-country-desc").innerHTML =
-    `經銷商訂單總數量最高（目前區間約 <strong>${fmtInt(usQty)}</strong> 筆），穩居公司最成功的國家市場。`;
+    `經銷商訂單總數量最高（目前區間為 <strong>${fmtInt(usQty)}</strong> 筆），穩居公司最成功的國家市場。`;
 
   const parts = [];
   if (state.selectedPeriodKeys.size > 0) parts.push(`日期 ${state.selectedPeriodKeys.size} 個月`);
