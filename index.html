@@ -25,102 +25,20 @@
   <!-- QRCode.js -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
-  <style>
-    :root {
-      --pop-purple: #7c3aed;
-      --pop-pink: #ec4899;
-      --pop-cyan: #06b6d4;
-      --pop-amber: #f59e0b;
-    }
-
-    body {
-      font-family: "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
-      background: linear-gradient(135deg, #f5f3ff 0%, #fdf2f8 48%, #ecfeff 100%);
-      color: #1e1b4b;
-      overflow-x: hidden;
-    }
-
-    .pbi-visual-title {
-      font-size: clamp(1.05rem, 1.35vw, 1.33rem); /* 約 16pt 視覺標題層級 */
-      line-height: 1.35;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-    }
-
-    .pop-card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(124, 58, 237, 0.14);
-      box-shadow:
-        0 10px 25px -5px rgba(124, 58, 237, 0.12),
-        0 8px 10px -6px rgba(236, 72, 153, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .pop-card:hover {
-      box-shadow:
-        0 16px 32px -6px rgba(124, 58, 237, 0.18),
-        0 10px 15px -8px rgba(6, 182, 212, 0.14);
-    }
-
-    .hero-banner {
-      background: linear-gradient(110deg, #6d28d9 0%, #db2777 52%, #0891b2 100%);
-      box-shadow: 0 12px 28px -6px rgba(109, 40, 217, 0.35);
-    }
-
-    /* 灰階底圖濾鏡（預設啟用，切換標準街道圖時移除） */
-    .leaflet-tile-pane.grayscale-tiles img {
-      filter: grayscale(100%) contrast(105%) brightness(102%);
-    }
-
-    /* 矩陣資料橫條 */
-    .data-bar-track {
-      position: relative;
-      height: 22px;
-      border-radius: 9999px;
-      background: #f3e8ff;
-      overflow: hidden;
-      min-width: 110px;
-    }
-
-    .data-bar-fill {
-      height: 100%;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, #8b5cf6 0%, #ec4899 60%, #06b6d4 100%);
-      transition: width 0.3s ease;
-    }
-
-    .data-bar-fill-sub {
-      height: 100%;
-      border-radius: 9999px;
-      background: linear-gradient(90deg, #a78bfa 0%, #f472b6 70%, #22d3ee 100%);
-      opacity: 0.85;
-      transition: width 0.3s ease;
-    }
-
-    /* 觸控友善高度 */
-    .touch-btn {
-      min-height: 44px;
-    }
-
-    #qrcode-box img,
-    #qrcode-box canvas {
-      display: block;
-      margin: 0 auto;
-      border-radius: 10px;
-    }
-  </style>
+  <!-- 外部自訂樣式與主程式 -->
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 頂部主題漸層標題列 -->
-  <header class="hero-banner text-white px-4 sm:px-6 py-4 sm:py-5 sticky top-0 z-30">
+  <!-- 頂部 2026 Pantone 空氣感柔和白標題列 -->
+  <header class="hero-banner px-4 sm:px-6 py-4 sm:py-5 sticky top-0 z-30">
     <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <button
           id="btn-toggle-filter"
           type="button"
-          class="lg:hidden touch-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/20 hover:bg-white/30 active:scale-95 text-white font-bold text-sm border border-white/30 shrink-0"
+          class="lg:hidden touch-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 active:scale-95 text-slate-700 font-bold text-sm border border-slate-200/80 shadow-sm shrink-0 cursor-pointer"
           aria-expanded="true"
           aria-controls="filter-sidebar-panel"
         >
@@ -130,14 +48,14 @@
 
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/20 border border-white/25">
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white text-slate-600 border border-slate-200/80">
               AdventureWorks 維度模型
             </span>
-            <span id="active-filter-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-900">
+            <span id="active-filter-badge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200/70">
               全部期間（2018–2020）
             </span>
           </div>
-          <h1 class="mt-1 font-extrabold tracking-tight text-white truncate" style="font-size: clamp(1.25rem, 2.2vw, 1.85rem);">
+          <h1 class="mt-1.5 font-extrabold tracking-tight text-slate-800 truncate hero-main-title">
             執行摘要 – 銷售報告
           </h1>
         </div>
@@ -147,7 +65,7 @@
         <button
           id="btn-reset-filters"
           type="button"
-          class="touch-btn px-4 py-2 rounded-xl bg-white text-purple-900 hover:bg-amber-200 active:scale-95 font-extrabold text-sm shadow-md transition cursor-pointer"
+          class="touch-btn px-4 py-2 rounded-xl bg-white text-slate-700 hover:bg-slate-100 hover:text-indigo-700 active:scale-95 font-bold text-sm border border-slate-200 shadow-sm transition cursor-pointer"
         >
           ↺ 重設所有篩選
         </button>
@@ -155,132 +73,132 @@
     </div>
   </header>
 
-  <!-- 主內容區（RWD：手機單欄、平板適應、桌面 12 欄） -->
-  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-6">
+  <!-- 主內容區（極簡呼吸感留白） -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6 sm:space-y-8">
 
-    <!-- 頂部 KPI 摘要卡（手機 1 欄、平板 3 欄、桌面 3 欄） -->
-    <section aria-label="核心指標摘要" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-      <div class="pop-card rounded-2xl p-4 sm:p-5 border-l-8 border-l-purple-600">
-        <div class="text-xs font-bold uppercase tracking-wider text-purple-700">依訂單日期銷售額 (Sales Amount)</div>
-        <div id="kpi-sales-amount" class="mt-1.5 text-2xl sm:text-3xl font-black text-slate-900">$0.00</div>
-        <div id="kpi-sales-sub" class="mt-1 text-xs font-medium text-slate-500">星狀模型事實表即時彙總</div>
+    <!-- 頂部 KPI 摘要卡 -->
+    <section aria-label="核心指標摘要" class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+      <div class="pop-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-indigo-500">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">依訂單日期銷售額 (Sales Amount)</div>
+        <div id="kpi-sales-amount" class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-800">$0.00</div>
+        <div id="kpi-sales-sub" class="mt-1.5 text-xs font-medium text-slate-400">星狀模型事實表即時彙總</div>
       </div>
 
-      <div class="pop-card rounded-2xl p-4 sm:p-5 border-l-8 border-l-pink-500">
-        <div class="text-xs font-bold uppercase tracking-wider text-pink-600">依到期日銷售額 (Sales Amount by Due Date)</div>
-        <div id="kpi-due-amount" class="mt-1.5 text-2xl sm:text-3xl font-black text-pink-600">$0.00</div>
-        <div class="mt-1 text-xs font-medium text-slate-500">模擬 USERELATIONSHIP(DueDateKey) 計算</div>
+      <div class="pop-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-rose-500">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">依到期日銷售額 (Sales Amount by Due Date)</div>
+        <div id="kpi-due-amount" class="mt-2 text-2xl sm:text-3xl font-extrabold text-rose-600">$0.00</div>
+        <div class="mt-1.5 text-xs font-medium text-slate-400">模擬 USERELATIONSHIP(DueDateKey) 計算</div>
       </div>
 
-      <div class="pop-card rounded-2xl p-4 sm:p-5 border-l-8 border-l-cyan-500">
-        <div class="text-xs font-bold uppercase tracking-wider text-cyan-700">經銷商總訂單量 (Order Quantity)</div>
-        <div id="kpi-order-qty" class="mt-1.5 text-2xl sm:text-3xl font-black text-cyan-700">0</div>
-        <div id="kpi-top-country" class="mt-1 text-xs font-medium text-slate-500">主力市場：United States</div>
+      <div class="pop-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-teal-500">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500">經銷商總訂單量 (Order Quantity)</div>
+        <div id="kpi-order-qty" class="mt-2 text-2xl sm:text-3xl font-extrabold text-teal-700">0</div>
+        <div id="kpi-top-country" class="mt-1.5 text-xs font-medium text-slate-400">主力市場：United States</div>
       </div>
     </section>
 
     <!-- 12 欄工作區：左側日期篩選器 + 右側圖表與矩陣 -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-      <!-- 左側交叉分析篩選器（西曆年度獨立分組，避免跨年混雜） -->
+      <!-- 左側交叉分析篩選器 -->
       <aside
         id="filter-sidebar-panel"
-        class="lg:col-span-3 pop-card rounded-2xl p-4 sm:p-5 space-y-4"
+        class="lg:col-span-3 pop-card rounded-2xl p-5 sm:p-6 space-y-4"
       >
-        <div class="flex items-center justify-between border-b border-purple-100 pb-3">
-          <h2 class="pbi-visual-title text-purple-900">📅 日期交叉分析篩選器</h2>
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+          <h2 class="pbi-visual-title text-slate-800">📅 日期交叉分析篩選器</h2>
           <button
             id="btn-clear-dates"
             type="button"
-            class="text-xs font-bold text-pink-600 hover:text-pink-800 px-2 py-1 rounded-lg hover:bg-pink-50 cursor-pointer"
+            class="text-xs font-bold text-slate-500 hover:text-indigo-600 px-2.5 py-1 rounded-lg hover:bg-slate-100 transition cursor-pointer"
           >
             清除日期
           </button>
         </div>
 
-        <p class="text-xs text-slate-600 leading-relaxed bg-purple-50/80 p-2.5 rounded-xl border border-purple-100">
+        <p class="text-xs text-slate-600 leading-relaxed bg-[#FAF9F7] p-3 rounded-xl border border-slate-200/70">
           依<strong>西曆年度</strong>獨立分組，勾選單一月份（如 <strong>2019年 2月</strong>）可自動展開每日銷售曲線與高峰！
         </p>
 
         <div id="date-slicer-container" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
-          <!-- 由 JS 動態產生 2018、2019、2020 年份與月份 -->
+          <!-- 由 app.js 動態產生 -->
         </div>
       </aside>
 
       <!-- 右側主畫布：上方雙圖表 + 下方大型矩陣 -->
-      <div class="lg:col-span-9 space-y-5 min-w-0">
+      <div class="lg:col-span-9 space-y-6 min-w-0">
 
         <!-- 上方雙圖表 -->
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
           <!-- 1. 依日期的銷售額趨勢（區域圖） -->
-          <section class="pop-card rounded-2xl p-4 sm:p-5 flex flex-col min-w-0">
+          <section class="pop-card rounded-2xl p-5 sm:p-6 flex flex-col min-w-0">
             <div class="flex items-start justify-between gap-2 mb-2">
               <div class="min-w-0">
-                <h2 id="trend-chart-title" class="pbi-visual-title text-purple-950">
+                <h2 id="trend-chart-title" class="pbi-visual-title text-slate-800">
                   📈 依會計月份的銷售額趨勢
                 </h2>
-                <p id="trend-chart-subtitle" class="mt-1 text-xs sm:text-sm font-semibold text-pink-600">
+                <p id="trend-chart-subtitle" class="mt-1 text-xs sm:text-sm font-medium text-slate-500">
                   比較 Sales Amount（訂單日）與 Sales Amount by Due Date（到期日，紅線）
                 </p>
               </div>
               <button
                 id="btn-back-to-months"
                 type="button"
-                class="hidden shrink-0 touch-btn px-3 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs cursor-pointer"
+                class="hidden shrink-0 touch-btn px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs cursor-pointer"
               >
                 ↩ 回月份視角
               </button>
             </div>
 
-            <div class="relative w-full h-[290px] sm:h-[320px] mt-2">
+            <div class="relative w-full h-[290px] sm:h-[320px] mt-3">
               <canvas id="salesTrendChart"></canvas>
             </div>
           </section>
 
-          <!-- 2. 經銷商國家訂單地圖（Leaflet 灰階 / 標準街道切換） -->
-          <section class="pop-card rounded-2xl p-4 sm:p-5 flex flex-col min-w-0">
+          <!-- 2. 經銷商國家訂單地圖 -->
+          <section class="pop-card rounded-2xl p-5 sm:p-6 flex flex-col min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h2 class="pbi-visual-title text-purple-950">
+              <h2 class="pbi-visual-title text-slate-800">
                 🗺️ 經銷商國家訂單地圖
               </h2>
-              <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+              <div class="inline-flex rounded-xl bg-[#FAF9F7] p-1 border border-slate-200/80">
                 <button
                   id="btn-map-gray"
                   type="button"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-purple-600 text-white shadow cursor-pointer"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-700 text-white shadow-sm cursor-pointer"
                 >
                   簡潔淺灰
                 </button>
                 <button
                   id="btn-map-street"
                   type="button"
-                  class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-white cursor-pointer"
                 >
                   標準街道圖
                 </button>
               </div>
             </div>
 
-            <p class="text-xs text-slate-500 mb-2">
+            <p class="text-xs text-slate-500 mb-3">
               氣泡大小代表 <strong>Order Quantity</strong>，點擊氣泡可即時篩選國家/地區。
             </p>
 
-            <div class="relative w-full h-[290px] sm:h-[320px] rounded-xl overflow-hidden border border-purple-100">
+            <div class="relative w-full h-[290px] sm:h-[320px] rounded-xl overflow-hidden border border-slate-200/80">
               <div id="leaflet-map" class="w-full h-full z-10"></div>
             </div>
           </section>
 
         </div>
 
-        <!-- 下方大型互動矩陣：產品類別 × 經銷商業務類型 -->
-        <section class="pop-card rounded-2xl p-4 sm:p-5 min-w-0">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <!-- 下方大型互動矩陣 -->
+        <section class="pop-card rounded-2xl p-5 sm:p-6 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h2 class="pbi-visual-title text-purple-950">
+              <h2 class="pbi-visual-title text-slate-800">
                 📊 產品類別與經銷商業務矩陣
               </h2>
-              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
                 依 <strong>Product Category</strong> 與 <strong>Business Type</strong> 分層呈現，已排除「不適用」業務類型，並套用 <strong>Sales Amount</strong> 資料橫條。
               </p>
             </div>
@@ -288,32 +206,32 @@
               <button
                 id="btn-expand-all"
                 type="button"
-                class="px-3 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 font-bold text-xs border border-cyan-200 cursor-pointer"
+                class="px-3 py-1.5 rounded-xl bg-[#FAF9F7] hover:bg-slate-100 text-slate-700 font-semibold text-xs border border-slate-200 transition cursor-pointer"
               >
                 全部展開
               </button>
               <button
                 id="btn-collapse-all"
                 type="button"
-                class="px-3 py-1.5 rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-900 font-bold text-xs border border-pink-200 cursor-pointer"
+                class="px-3 py-1.5 rounded-xl bg-[#FAF9F7] hover:bg-slate-100 text-slate-700 font-semibold text-xs border border-slate-200 transition cursor-pointer"
               >
                 全部摺疊
               </button>
             </div>
           </div>
 
-          <div class="overflow-x-auto rounded-xl border border-purple-100">
+          <div class="overflow-x-auto rounded-xl border border-slate-200/80">
             <table class="w-full text-left border-collapse min-w-[640px]">
               <thead>
-                <tr class="bg-gradient-to-r from-purple-700 via-pink-600 to-cyan-600 text-white text-xs sm:text-sm">
-                  <th class="py-3 px-4 font-extrabold">產品類別 / 經銷商業務類型</th>
-                  <th class="py-3 px-4 font-extrabold text-right">訂單數量</th>
-                  <th class="py-3 px-4 font-extrabold text-right">Sales Amount</th>
-                  <th class="py-3 px-4 font-extrabold w-[34%]">Sales Amount 資料橫條</th>
+                <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200 text-xs sm:text-sm">
+                  <th class="py-3.5 px-4 font-bold">產品類別 / 經銷商業務類型</th>
+                  <th class="py-3.5 px-4 font-bold text-right">訂單數量</th>
+                  <th class="py-3.5 px-4 font-bold text-right">Sales Amount</th>
+                  <th class="py-3.5 px-4 font-bold w-[34%]">Sales Amount 資料橫條</th>
                 </tr>
               </thead>
-              <tbody id="matrix-tbody" class="divide-y divide-purple-50 text-sm">
-                <!-- 由 JS 動態渲染 -->
+              <tbody id="matrix-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- 由 app.js 動態渲染 -->
               </tbody>
             </table>
           </div>
@@ -323,57 +241,55 @@
     </div>
 
     <!-- 頁尾『執行摘要』核心問答區塊 -->
-    <section aria-label="執行摘要結論" class="pop-card rounded-2xl p-5 sm:p-6 border-t-4 border-t-pink-500">
+    <section aria-label="執行摘要結論" class="pop-card rounded-2xl p-5 sm:p-6">
       <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
-        <h2 class="pbi-visual-title text-purple-950">
+        <h2 class="pbi-visual-title text-slate-800">
           💡 頁尾「執行摘要」核心洞察結論
         </h2>
-        <span class="text-xs font-bold px-3 py-1 rounded-full bg-pink-100 text-pink-800">
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#FAF9F7] text-slate-600 border border-slate-200">
           管理層三大關鍵提問解答
         </span>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-2xl p-4 bg-gradient-to-br from-purple-50 to-pink-50 border border-purple-100">
-          <div class="text-xs font-extrabold text-purple-700 uppercase">① 2019 年 2 月最高銷售日</div>
-          <div class="mt-1.5 text-lg font-black text-slate-900">2019 年 2 月 25 日</div>
-          <p class="mt-1 text-sm text-slate-700">
-            單日最高銷售額為 <strong class="text-pink-600">美金 $253,915.47 元</strong>，勾選左側「2019年 → 2月」即可在趨勢圖直接檢視該日波峰。
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl p-5 bg-[#FAF9F7] border border-slate-200/70">
+          <div class="text-xs font-bold text-indigo-600 uppercase tracking-wide">① 2019 年 2 月最高銷售日</div>
+          <div class="mt-2 text-lg font-extrabold text-slate-800">2019 年 2 月 25 日</div>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+            單日最高銷售額為 <strong class="text-rose-600">美金 $253,915.47 元</strong>，勾選左側「2019年 → 2月」即可在趨勢圖直接檢視該日波峰。
           </p>
         </div>
 
-        <div class="rounded-2xl p-4 bg-gradient-to-br from-pink-50 to-amber-50 border border-pink-100">
-          <div class="text-xs font-extrabold text-pink-700 uppercase">② 取得最大成功的國家與訂單量</div>
-          <div id="exec-top-country-title" class="mt-1.5 text-lg font-black text-slate-900">United States（美國）</div>
-          <p id="exec-top-country-desc" class="mt-1 text-sm text-slate-700">
+        <div class="rounded-2xl p-5 bg-[#FAF9F7] border border-slate-200/70">
+          <div class="text-xs font-bold text-teal-700 uppercase tracking-wide">② 取得最大成功的國家與訂單量</div>
+          <div id="exec-top-country-title" class="mt-2 text-lg font-extrabold text-slate-800">United States（美國）</div>
+          <p id="exec-top-country-desc" class="mt-1.5 text-sm text-slate-600 leading-relaxed">
             經銷商訂單總數量最高，為公司最核心的銷售市場。
           </p>
         </div>
 
-        <div class="rounded-2xl p-4 bg-gradient-to-br from-cyan-50 to-purple-50 border border-cyan-100">
-          <div class="text-xs font-extrabold text-cyan-800 uppercase">③ 建議持續投資的產品與轉銷商業務</div>
-          <div class="mt-1.5 text-lg font-black text-slate-900">Bikes × Warehouse</div>
-          <p class="mt-1 text-sm text-slate-700">
+        <div class="rounded-2xl p-5 bg-[#FAF9F7] border border-slate-200/70">
+          <div class="text-xs font-bold text-slate-600 uppercase tracking-wide">③ 建議持續投資的產品與轉銷商業務</div>
+          <div class="mt-2 text-lg font-extrabold text-slate-800">Bikes × Warehouse</div>
+          <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
             產品類別首重 <strong>Bikes（自行車）</strong>，轉銷商業務類型建議持續加碼 <strong>Warehouse（倉儲批發）</strong>。
           </p>
         </div>
       </div>
     </section>
 
-    <!-- 瀏覽器即時產生 QR Code 行動分享區塊（已修復右側溢位） -->
+    <!-- 瀏覽器即時產生 QR Code 行動分享區塊 -->
     <section aria-label="手機一掃即用 QR Code" class="pop-card rounded-2xl p-5 sm:p-6">
       <div class="flex flex-col md:flex-row items-center gap-6 min-w-0">
-        <!-- 左側 QR Code 條碼框 -->
-        <div class="shrink-0 flex flex-col items-center justify-center p-4 rounded-2xl bg-purple-50/70 border border-purple-100">
-          <div id="qrcode-box" class="bg-white p-2.5 rounded-xl shadow-sm"></div>
-          <span class="mt-2 text-xs font-bold text-purple-800">手機相機一掃即開</span>
+        <div class="shrink-0 flex flex-col items-center justify-center p-4 rounded-2xl bg-[#FAF9F7] border border-slate-200/80">
+          <div id="qrcode-box" class="bg-white p-2.5 rounded-xl border border-slate-100"></div>
+          <span class="mt-2 text-xs font-semibold text-slate-600">手機相機一掃即開</span>
         </div>
 
-        <!-- 右側網址輸入與更新控制列（完整加上 min-w-0 防止超出卡片範圍） -->
         <div class="flex-1 min-w-0 w-full space-y-3">
           <div class="flex items-center gap-2.5 flex-wrap">
-            <h2 class="pbi-visual-title text-purple-950">📱 手機一掃即用 QR Code</h2>
-            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+            <h2 class="pbi-visual-title text-slate-800">📱 手機一掃即用 QR Code</h2>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200/70">
               即時生成
             </span>
           </div>
@@ -386,19 +302,19 @@
             <input
               id="qr-url-input"
               type="url"
-              class="touch-btn min-w-0 flex-1 px-3.5 py-2.5 rounded-xl border border-purple-200 bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500"
+              class="touch-btn min-w-0 flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-[#FAF9F7] focus:bg-white text-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400/50 transition"
               placeholder="貼上 Power BI 服務或雲端網址（例如 https://...）"
             />
             <button
               id="btn-update-qr"
               type="button"
-              class="touch-btn shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl font-extrabold text-sm text-white bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 hover:opacity-95 active:scale-95 shadow-md transition cursor-pointer"
+              class="touch-btn shrink-0 whitespace-nowrap px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-slate-800 hover:bg-indigo-600 active:scale-95 shadow-sm transition cursor-pointer"
             >
               更新
             </button>
           </div>
 
-          <p id="qr-current-url-text" class="text-xs font-medium text-slate-500 break-all">
+          <p id="qr-current-url-text" class="text-xs font-medium text-slate-400 break-all">
             目前條碼連結：載入中...
           </p>
         </div>
@@ -407,667 +323,9 @@
 
   </main>
 
-  <footer class="py-4 px-6 text-center text-xs text-slate-500">
-    執行摘要 – 銷售報告 | RWD 響應式互動儀表板（支援電腦、平板、手機）
+  <footer class="py-5 px-6 text-center text-xs text-slate-400">
+    執行摘要 – 銷售報告 | 2026 Pantone 空氣感柔和白極簡呼吸風格（RWD 跨裝置支援）
   </footer>
 
-  <script>
-    // ==========================================
-    // 1. 維度模型示範資料（保留完整計算與 2019-02-25 高峰 $253,915.47）
-    // ==========================================
-    const PERIODS = [
-      { year: 2018, month: 1, key: "2018-01", label: "1月", fyLabel: "FY18 Q2", salesFactor: 0.78, dueFactor: 0.75, qtyFactor: 0.76 },
-      { year: 2018, month: 2, key: "2018-02", label: "2月", fyLabel: "FY18 Q2", salesFactor: 0.84, dueFactor: 0.81, qtyFactor: 0.82 },
-      { year: 2018, month: 6, key: "2018-06", label: "6月", fyLabel: "FY18 Q4", salesFactor: 0.95, dueFactor: 0.92, qtyFactor: 0.94 },
-      { year: 2018, month: 11, key: "2018-11", label: "11月", fyLabel: "FY19 Q2", salesFactor: 1.05, dueFactor: 1.01, qtyFactor: 1.03 },
-      { year: 2018, month: 12, key: "2018-12", label: "12月", fyLabel: "FY19 Q2", salesFactor: 1.12, dueFactor: 1.08, qtyFactor: 1.10 },
-
-      { year: 2019, month: 1, key: "2019-01", label: "1月", fyLabel: "FY19 Q3", salesFactor: 1.08, dueFactor: 1.04, qtyFactor: 1.05 },
-      { year: 2019, month: 2, key: "2019-02", label: "2月", fyLabel: "FY19 Q3", salesFactor: 1.38, dueFactor: 1.29, qtyFactor: 1.26 },
-      { year: 2019, month: 3, key: "2019-03", label: "3月", fyLabel: "FY19 Q3", salesFactor: 1.16, dueFactor: 1.12, qtyFactor: 1.14 },
-      { year: 2019, month: 7, key: "2019-07", label: "7月", fyLabel: "FY20 Q1", salesFactor: 1.24, dueFactor: 1.19, qtyFactor: 1.20 },
-      { year: 2019, month: 10, key: "2019-10", label: "10月", fyLabel: "FY20 Q2", salesFactor: 1.31, dueFactor: 1.25, qtyFactor: 1.28 },
-
-      { year: 2020, month: 1, key: "2020-01", label: "1月", fyLabel: "FY20 Q3", salesFactor: 1.19, dueFactor: 1.15, qtyFactor: 1.17 },
-      { year: 2020, month: 2, key: "2020-02", label: "2月", fyLabel: "FY20 Q3", salesFactor: 1.27, dueFactor: 1.22, qtyFactor: 1.25 }
-    ];
-
-    // 產品類別 × 經銷商業務類型（已排除「不適用」）
-    const MATRIX_BASE = [
-      {
-        category: "Bikes",
-        categoryZh: "自行車 (Bikes)",
-        children: [
-          { businessType: "Warehouse", sales: 1845200.50, dueSales: 1798400.00, qty: 1420 },
-          { businessType: "Specialty Bike Shop", sales: 1268450.25, dueSales: 1230100.80, qty: 980 },
-          { businessType: "Value Added Reseller", sales: 642300.00, dueSales: 619500.40, qty: 510 }
-        ]
-      },
-      {
-        category: "Components",
-        categoryZh: "零組件 (Components)",
-        children: [
-          { businessType: "Warehouse", sales: 792100.75, dueSales: 768900.20, qty: 1850 },
-          { businessType: "Value Added Reseller", sales: 534820.40, dueSales: 518200.10, qty: 1290 },
-          { businessType: "Specialty Bike Shop", sales: 289400.00, dueSales: 279150.50, qty: 740 }
-        ]
-      },
-      {
-        category: "Clothing",
-        categoryZh: "服飾配件 (Clothing)",
-        children: [
-          { businessType: "Warehouse", sales: 412650.30, dueSales: 399800.00, qty: 1640 },
-          { businessType: "Specialty Bike Shop", sales: 318900.60, dueSales: 308400.25, qty: 1210 },
-          { businessType: "Value Added Reseller", sales: 145200.00, dueSales: 139800.00, qty: 620 }
-        ]
-      },
-      {
-        category: "Accessories",
-        categoryZh: "周邊配備 (Accessories)",
-        children: [
-          { businessType: "Warehouse", sales: 268500.15, dueSales: 260120.90, qty: 1920 },
-          { businessType: "Specialty Bike Shop", sales: 194750.80, dueSales: 188900.40, qty: 1380 },
-          { businessType: "Value Added Reseller", sales: 98400.00, dueSales: 95100.00, qty: 710 }
-        ]
-      }
-    ];
-
-    // 經銷商國家/地區分佈（Country-Region -> Order Quantity & 座標）
-    const COUNTRY_BASE = [
-      { country: "United States", lat: 39.8283, lng: -98.5795, baseQty: 8420, salesShare: 0.56 },
-      { country: "Canada", lat: 56.1304, lng: -106.3468, baseQty: 2650, salesShare: 0.16 },
-      { country: "United Kingdom", lat: 53.4808, lng: -2.2426, baseQty: 1780, salesShare: 0.11 },
-      { country: "Germany", lat: 51.1657, lng: 10.4515, baseQty: 1340, salesShare: 0.08 },
-      { country: "France", lat: 46.2276, lng: 2.2137, baseQty: 960, salesShare: 0.05 },
-      { country: "Australia", lat: -25.2744, lng: 133.7751, baseQty: 790, salesShare: 0.04 }
-    ];
-
-    // ==========================================
-    // 2. 狀態管理
-    // ==========================================
-    const state = {
-      selectedPeriodKeys: new Set(), // 空集合代表全部期間
-      selectedCountry: null,
-      selectedCategory: null,
-      expandedCategories: new Set(["Bikes", "Components", "Clothing", "Accessories"]),
-      expandedYears: new Set([2018, 2019, 2020]),
-      mapStyle: "gray" // "gray" | "street"
-    };
-
-    let trendChartInstance = null;
-    let leafletMapInstance = null;
-    let leafletTileLayer = null;
-    let bubbleLayerGroup = null;
-    let qrInstance = null;
-
-    // ==========================================
-    // 3. 格式化工具
-    // ==========================================
-    const fmtCurrency = (num) =>
-      "$" + Number(num || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    const fmtInt = (num) =>
-      Math.round(Number(num || 0)).toLocaleString("en-US");
-
-    function getActiveScale() {
-      const countryObj = state.selectedCountry
-        ? COUNTRY_BASE.find((c) => c.country === state.selectedCountry)
-        : null;
-      const countryScale = countryObj ? countryObj.salesShare * 1.45 : 1;
-
-      if (state.selectedPeriodKeys.size === 0) {
-        const avgSales = PERIODS.reduce((acc, p) => acc + p.salesFactor, 0) / PERIODS.length;
-        const avgDue = PERIODS.reduce((acc, p) => acc + p.dueFactor, 0) / PERIODS.length;
-        const avgQty = PERIODS.reduce((acc, p) => acc + p.qtyFactor, 0) / PERIODS.length;
-        return {
-          sales: avgSales * PERIODS.length * countryScale,
-          due: avgDue * PERIODS.length * countryScale,
-          qty: avgQty * PERIODS.length * (countryObj ? countryObj.baseQty / 15940 : 1)
-        };
-      }
-
-      let sales = 0, due = 0, qty = 0;
-      state.selectedPeriodKeys.forEach((k) => {
-        const p = PERIODS.find((item) => item.key === k);
-        if (p) {
-          sales += p.salesFactor * countryScale;
-          due += p.dueFactor * countryScale;
-          qty += p.qtyFactor * (countryObj ? countryObj.baseQty / 15940 : 1);
-        }
-      });
-      return { sales, due, qty };
-    }
-
-    // ==========================================
-    // 4. 左側日期交叉分析篩選器（依西曆年度獨立分組）
-    // ==========================================
-    function renderDateSlicer() {
-      const container = document.getElementById("date-slicer-container");
-      container.innerHTML = "";
-      const years = [2018, 2019, 2020];
-
-      years.forEach((yr) => {
-        const months = PERIODS.filter((p) => p.year === yr);
-        const isExpanded = state.expandedYears.has(yr);
-        const allSelected = months.every((m) => state.selectedPeriodKeys.has(m.key));
-
-        const yearBox = document.createElement("div");
-        yearBox.className = "rounded-xl border border-purple-100 bg-white overflow-hidden";
-
-        const header = document.createElement("div");
-        header.className = "flex items-center justify-between px-3 py-2.5 bg-purple-50/70";
-        header.innerHTML = `
-          <button type="button" class="flex items-center gap-2 font-extrabold text-sm text-purple-950 cursor-pointer" data-yr-toggle="${yr}">
-            <span>${isExpanded ? "▾" : "▸"}</span>
-            <span>${yr} 年</span>
-          </button>
-          <label class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-700 cursor-pointer">
-            <input type="checkbox" class="rounded accent-purple-600 w-4 h-4 cursor-pointer" data-yr-check="${yr}" ${allSelected ? "checked" : ""} />
-            <span>全選</span>
-          </label>
-        `;
-        yearBox.appendChild(header);
-
-        if (isExpanded) {
-          const list = document.createElement("div");
-          list.className = "p-2 space-y-1";
-          months.forEach((m) => {
-            const checked = state.selectedPeriodKeys.has(m.key);
-            const row = document.createElement("label");
-            row.className = `flex items-center justify-between px-2.5 py-2 rounded-lg text-sm cursor-pointer transition ${
-              checked ? "bg-pink-50 text-pink-900 font-bold" : "hover:bg-purple-50/50 text-slate-700"
-            }`;
-            row.innerHTML = `
-              <span class="flex items-center gap-2">
-                <input type="checkbox" class="rounded accent-pink-600 w-4 h-4 cursor-pointer" data-period-key="${m.key}" ${checked ? "checked" : ""} />
-                <span>${yr}年 ${m.label}</span>
-              </span>
-              <span class="text-[11px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">${m.fyLabel}</span>
-            `;
-            list.appendChild(row);
-          });
-          yearBox.appendChild(list);
-        }
-
-        container.appendChild(yearBox);
-      });
-
-      // 事件繫結
-      container.querySelectorAll("[data-yr-toggle]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const yr = Number(btn.getAttribute("data-yr-toggle"));
-          if (state.expandedYears.has(yr)) state.expandedYears.delete(yr);
-          else state.expandedYears.add(yr);
-          renderDateSlicer();
-        });
-      });
-
-      container.querySelectorAll("[data-yr-check]").forEach((chk) => {
-        chk.addEventListener("change", () => {
-          const yr = Number(chk.getAttribute("data-yr-check"));
-          const months = PERIODS.filter((p) => p.year === yr);
-          months.forEach((m) => {
-            if (chk.checked) state.selectedPeriodKeys.add(m.key);
-            else state.selectedPeriodKeys.delete(m.key);
-          });
-          updateAll();
-        });
-      });
-
-      container.querySelectorAll("[data-period-key]").forEach((chk) => {
-        chk.addEventListener("change", () => {
-          const key = chk.getAttribute("data-period-key");
-          if (chk.checked) state.selectedPeriodKeys.add(key);
-          else state.selectedPeriodKeys.delete(key);
-          updateAll();
-        });
-      });
-    }
-
-    // ==========================================
-    // 5. 銷售額趨勢區域圖（支援 2019 年 2 月每日高峰下鑽）
-    // ==========================================
-    function buildFebruary2019DailySeries() {
-      const days = [];
-      const salesSeries = [];
-      const dueSeries = [];
-
-      for (let d = 1; d <= 28; d++) {
-        const dayStr = `2月${d}日`;
-        days.push(dayStr);
-
-        if (d === 25) {
-          // 精準呈現 2019 年 2 月 25 日最高銷售高峰：$253,915.47
-          salesSeries.push(253915.47);
-          dueSeries.push(238420.15);
-        } else {
-          const wave = Math.sin(d * 0.55) * 32000 + Math.cos(d * 0.3) * 18000;
-          const base = 115000 + wave;
-          salesSeries.push(Number(Math.max(48000, base).toFixed(2)));
-          dueSeries.push(Number(Math.max(44000, base * 0.94).toFixed(2)));
-        }
-      }
-      return { days, salesSeries, dueSeries };
-    }
-
-    function updateTrendChart() {
-      const ctx = document.getElementById("salesTrendChart").getContext("2d");
-      const titleEl = document.getElementById("trend-chart-title");
-      const subtitleEl = document.getElementById("trend-chart-subtitle");
-      const backBtn = document.getElementById("btn-back-to-months");
-
-      const singleKey = state.selectedPeriodKeys.size === 1
-        ? Array.from(state.selectedPeriodKeys)[0]
-        : null;
-
-      let labels = [];
-      let salesData = [];
-      let dueData = [];
-      let pointRadii = [];
-      let pointColors = [];
-
-      if (singleKey === "2019-02") {
-        const feb = buildFebruary2019DailySeries();
-        labels = feb.days;
-        salesData = feb.salesSeries;
-        dueData = feb.dueSeries;
-        pointRadii = labels.map((_, idx) => (idx === 24 ? 8 : 3));
-        pointColors = labels.map((_, idx) => (idx === 24 ? "#ef4444" : "#7c3aed"));
-
-        titleEl.textContent = "📈 2019 年 2 月每日銷售額趨勢（高峰下鑽）";
-        subtitleEl.innerHTML =
-          "★ 最高銷售日：<strong>2019 年 2 月 25 日</strong>，銷售額為 <strong class='text-red-600'>美金 $253,915.47 元</strong>";
-        backBtn.classList.remove("hidden");
-      } else {
-        backBtn.classList.add("hidden");
-        const activeList = state.selectedPeriodKeys.size > 0
-          ? PERIODS.filter((p) => state.selectedPeriodKeys.has(p.key))
-          : PERIODS;
-
-        const catFactor = state.selectedCategory
-          ? (MATRIX_BASE.find((c) => c.category === state.selectedCategory)?.children.reduce((s, x) => s + x.sales, 0) || 1) / 5328763.35 * 2.2
-          : 1;
-
-        labels = activeList.map((p) => `${p.year}/${p.month}月`);
-        salesData = activeList.map((p) => Number((p.salesFactor * 485000 * catFactor).toFixed(2)));
-        dueData = activeList.map((p) => Number((p.dueFactor * 462000 * catFactor).toFixed(2)));
-        pointRadii = labels.map(() => 4);
-        pointColors = labels.map(() => "#7c3aed");
-
-        titleEl.textContent = "📈 依會計月份的銷售額趨勢";
-        subtitleEl.textContent = "比較 Sales Amount（訂單日）與 Sales Amount by Due Date（到期日，高對比紅線）";
-      }
-
-      const areaGrad = ctx.createLinearGradient(0, 0, 0, 300);
-      areaGrad.addColorStop(0, "rgba(124, 58, 237, 0.36)");
-      areaGrad.addColorStop(0.6, "rgba(236, 72, 153, 0.14)");
-      areaGrad.addColorStop(1, "rgba(6, 182, 212, 0.02)");
-
-      if (trendChartInstance) {
-        trendChartInstance.destroy();
-      }
-
-      trendChartInstance = new Chart(ctx, {
-        type: "line",
-        data: {
-          labels,
-          datasets: [
-            {
-              label: "Sales Amount（依訂單日期）",
-              data: salesData,
-              fill: true,
-              backgroundColor: areaGrad,
-              borderColor: "#7c3aed",
-              borderWidth: 2.8,
-              tension: 0.32,
-              pointRadius: pointRadii,
-              pointBackgroundColor: pointColors,
-              pointBorderColor: "#ffffff",
-              pointBorderWidth: 1.5
-            },
-            {
-              label: "Sales Amount by Due Date（依到期日）",
-              data: dueData,
-              fill: false,
-              borderColor: "#dc2626",
-              borderWidth: 2.5,
-              borderDash: [5, 4],
-              tension: 0.32,
-              pointRadius: 2.5,
-              pointBackgroundColor: "#dc2626"
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          interaction: { mode: "index", intersect: false },
-          plugins: {
-            legend: {
-              position: "top",
-              labels: { font: { weight: "bold", size: 12 } }
-            },
-            tooltip: {
-              callbacks: {
-                label: (item) => `${item.dataset.label}: ${fmtCurrency(item.parsed.y)}`
-              }
-            }
-          },
-          scales: {
-            y: {
-              ticks: {
-                callback: (v) => "$" + Number(v).toLocaleString("en-US")
-              }
-            }
-          }
-        }
-      });
-    }
-
-    // ==========================================
-    // 6. 經銷商國家訂單地圖（Leaflet 灰階 / 標準街道）
-    // ==========================================
-    function initMap() {
-      if (!window.L || leafletMapInstance) return;
-
-      leafletMapInstance = L.map("leaflet-map", {
-        center: [24, 15],
-        zoom: 2,
-        minZoom: 1,
-        maxZoom: 6
-      });
-
-      setMapTileStyle(state.mapStyle);
-      bubbleLayerGroup = L.layerGroup().addTo(leafletMapInstance);
-      updateMapBubbles();
-    }
-
-    function setMapTileStyle(mode) {
-      state.mapStyle = mode;
-      const btnGray = document.getElementById("btn-map-gray");
-      const btnStreet = document.getElementById("btn-map-street");
-
-      if (mode === "gray") {
-        btnGray.className = "px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-purple-600 text-white shadow cursor-pointer";
-        btnStreet.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer";
-      } else {
-        btnStreet.className = "px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-purple-600 text-white shadow cursor-pointer";
-        btnGray.className = "px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:bg-white cursor-pointer";
-      }
-
-      if (!leafletMapInstance) return;
-      if (leafletTileLayer) {
-        leafletMapInstance.removeLayer(leafletTileLayer);
-      }
-
-      const url = mode === "gray"
-        ? "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
-        : "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
-
-      leafletTileLayer = L.tileLayer(url, {
-        attribution: "Tiles &copy; Esri"
-      }).addTo(leafletMapInstance);
-
-      const tilePane = leafletMapInstance.getPane("tilePane");
-      if (tilePane) {
-        if (mode === "gray") tilePane.classList.add("grayscale-tiles");
-        else tilePane.classList.remove("grayscale-tiles");
-      }
-    }
-
-    function updateMapBubbles() {
-      if (!bubbleLayerGroup) return;
-      bubbleLayerGroup.clearLayers();
-
-      const periodFactor = state.selectedPeriodKeys.size > 0
-        ? state.selectedPeriodKeys.size / PERIODS.length
-        : 1;
-
-      COUNTRY_BASE.forEach((c) => {
-        const qty = Math.max(80, Math.round(c.baseQty * (0.45 + periodFactor * 0.85)));
-        const radius = Math.min(34, Math.max(9, Math.sqrt(qty) * 0.34));
-        const isSelected = state.selectedCountry === c.country;
-
-        const circle = L.circleMarker([c.lat, c.lng], {
-          radius,
-          fillColor: isSelected ? "#ec4899" : "#7c3aed",
-          color: "#ffffff",
-          weight: 2,
-          opacity: 1,
-          fillOpacity: isSelected ? 0.92 : 0.72
-        });
-
-        circle.bindTooltip(
-          `<strong>${c.country}</strong><br/>Order Quantity: ${fmtInt(qty)}`,
-          { direction: "top" }
-        );
-
-        circle.on("click", () => {
-          state.selectedCountry = state.selectedCountry === c.country ? null : c.country;
-          updateAll();
-        });
-
-        circle.addTo(bubbleLayerGroup);
-      });
-    }
-
-    // ==========================================
-    // 7. 產品類別與經銷商業務矩陣（排除「不適用」+ 資料橫條）
-    // ==========================================
-    function renderMatrix() {
-      const tbody = document.getElementById("matrix-tbody");
-      tbody.innerHTML = "";
-
-      const scale = getActiveScale().sales / PERIODS.length;
-
-      const computedRows = MATRIX_BASE.map((cat) => {
-        const filteredChildren = cat.children
-          .filter((ch) => ch.businessType !== "不適用")
-          .map((ch) => ({
-            ...ch,
-            scaledSales: ch.sales * scale,
-            scaledQty: Math.round(ch.qty * scale)
-          }));
-
-        const totalSales = filteredChildren.reduce((sum, x) => sum + x.scaledSales, 0);
-        const totalQty = filteredChildren.reduce((sum, x) => sum + x.scaledQty, 0);
-        return { ...cat, filteredChildren, totalSales, totalQty };
-      });
-
-      const maxSales = Math.max(...computedRows.map((r) => r.totalSales), 1);
-
-      computedRows.forEach((cat) => {
-        const isExpanded = state.expandedCategories.has(cat.category);
-        const isCatSelected = state.selectedCategory === cat.category;
-        const barPct = Math.min(100, Math.round((cat.totalSales / maxSales) * 100));
-
-        const tr = document.createElement("tr");
-        tr.className = `font-bold transition cursor-pointer ${
-          isCatSelected ? "bg-pink-50/90" : "bg-purple-50/40 hover:bg-purple-100/50"
-        }`;
-        tr.innerHTML = `
-          <td class="py-3 px-4 text-purple-950">
-            <span class="mr-2 inline-block w-4 text-center" data-cat-arrow="${cat.category}">${isExpanded ? "▾" : "▸"}</span>
-            <span class="underline decoration-purple-300 underline-offset-4">${cat.categoryZh}</span>
-          </td>
-          <td class="py-3 px-4 text-right text-slate-800">${fmtInt(cat.totalQty)}</td>
-          <td class="py-3 px-4 text-right text-purple-900">${fmtCurrency(cat.totalSales)}</td>
-          <td class="py-3 px-4">
-            <div class="data-bar-track">
-              <div class="data-bar-fill" style="width: ${barPct}%"></div>
-            </div>
-          </td>
-        `;
-
-        tr.addEventListener("click", (e) => {
-          if (e.target.closest(`[data-cat-arrow="${cat.category}"]`)) {
-            if (state.expandedCategories.has(cat.category)) state.expandedCategories.delete(cat.category);
-            else state.expandedCategories.add(cat.category);
-            renderMatrix();
-            return;
-          }
-          state.selectedCategory = state.selectedCategory === cat.category ? null : cat.category;
-          updateAll();
-        });
-
-        tbody.appendChild(tr);
-
-        if (isExpanded) {
-          cat.filteredChildren.forEach((ch) => {
-            const subPct = Math.min(100, Math.round((ch.scaledSales / maxSales) * 100));
-            const subTr = document.createElement("tr");
-            subTr.className = "bg-white hover:bg-cyan-50/40 text-slate-700";
-            subTr.innerHTML = `
-              <td class="py-2.5 pl-10 pr-4 text-xs sm:text-sm">
-                <span class="inline-block w-2 h-2 rounded-full bg-pink-400 mr-2"></span>
-                ${ch.businessType}
-              </td>
-              <td class="py-2.5 px-4 text-right text-xs sm:text-sm">${fmtInt(ch.scaledQty)}</td>
-              <td class="py-2.5 px-4 text-right text-xs sm:text-sm font-semibold">${fmtCurrency(ch.scaledSales)}</td>
-              <td class="py-2.5 px-4">
-                <div class="data-bar-track h-4">
-                  <div class="data-bar-fill-sub" style="width: ${subPct}%"></div>
-                </div>
-              </td>
-            `;
-            tbody.appendChild(subTr);
-          });
-        }
-      });
-    }
-
-    // ==========================================
-    // 8. 頂部 KPI、篩選狀態與頁尾摘要更新
-    // ==========================================
-    function updateSummaryAndKpi() {
-      const scale = getActiveScale();
-      const baseSales = 5328763.35;
-      const baseDue = 5140352.45;
-      const baseQty = 15940;
-
-      const salesVal = baseSales * (scale.sales / PERIODS.length);
-      const dueVal = baseDue * (scale.due / PERIODS.length);
-      const qtyVal = Math.round(baseQty * (scale.qty / PERIODS.length));
-
-      document.getElementById("kpi-sales-amount").textContent = fmtCurrency(salesVal);
-      document.getElementById("kpi-due-amount").textContent = fmtCurrency(dueVal);
-      document.getElementById("kpi-order-qty").textContent = fmtInt(qtyVal);
-
-      const usObj = COUNTRY_BASE.find((c) => c.country === "United States");
-      const usQty = Math.round(usObj.baseQty * (scale.qty / PERIODS.length));
-      document.getElementById("kpi-top-country").textContent = `主力市場：United States（訂單量 ${fmtInt(usQty)}）`;
-      document.getElementById("exec-top-country-desc").innerHTML =
-        `經銷商訂單總數量最高（目前區間約 <strong>${fmtInt(usQty)}</strong> 筆），穩居公司最成功的國家市場。`;
-
-      // 更新頂部篩選徽章
-      const parts = [];
-      if (state.selectedPeriodKeys.size > 0) parts.push(`日期 ${state.selectedPeriodKeys.size} 個月`);
-      if (state.selectedCountry) parts.push(`國家：${state.selectedCountry}`);
-      if (state.selectedCategory) parts.push(`類別：${state.selectedCategory}`);
-
-      const badge = document.getElementById("active-filter-badge");
-      badge.textContent = parts.length > 0 ? `已篩選：${parts.join("・")}` : "全部期間（2018–2020）";
-    }
-
-    function updateAll() {
-      renderDateSlicer();
-      updateSummaryAndKpi();
-      updateTrendChart();
-      updateMapBubbles();
-      renderMatrix();
-    }
-
-    // ==========================================
-    // 9. 即時 QR Code 生成與更新
-    // ==========================================
-    function generateQrCode(targetUrl) {
-      const box = document.getElementById("qrcode-box");
-      const textEl = document.getElementById("qr-current-url-text");
-      const cleanUrl = (targetUrl || window.location.href || "https://example.com").trim();
-
-      box.innerHTML = "";
-      if (window.QRCode) {
-        qrInstance = new QRCode(box, {
-          text: cleanUrl,
-          width: 128,
-          height: 128,
-          colorDark: "#4c1d95",
-          colorLight: "#ffffff",
-          correctLevel: QRCode.CorrectLevel.M
-        });
-      }
-      textEl.textContent = `目前條碼連結：${cleanUrl}`;
-    }
-
-    // ==========================================
-    // 10. 初始化與事件監聽
-    // ==========================================
-    document.addEventListener("DOMContentLoaded", () => {
-      initMap();
-      updateAll();
-
-      const initialUrl = window.location.href;
-      const inputEl = document.getElementById("qr-url-input");
-      inputEl.value = initialUrl;
-      generateQrCode(initialUrl);
-
-      document.getElementById("btn-update-qr").addEventListener("click", () => {
-        generateQrCode(inputEl.value);
-      });
-
-      inputEl.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          generateQrCode(inputEl.value);
-        }
-      });
-
-      document.getElementById("btn-map-gray").addEventListener("click", () => setMapTileStyle("gray"));
-      document.getElementById("btn-map-street").addEventListener("click", () => setMapTileStyle("street"));
-
-      document.getElementById("btn-clear-dates").addEventListener("click", () => {
-        state.selectedPeriodKeys.clear();
-        updateAll();
-      });
-
-      document.getElementById("btn-back-to-months").addEventListener("click", () => {
-        state.selectedPeriodKeys.clear();
-        updateAll();
-      });
-
-      document.getElementById("btn-reset-filters").addEventListener("click", () => {
-        state.selectedPeriodKeys.clear();
-        state.selectedCountry = null;
-        state.selectedCategory = null;
-        updateAll();
-      });
-
-      document.getElementById("btn-expand-all").addEventListener("click", () => {
-        MATRIX_BASE.forEach((c) => state.expandedCategories.add(c.category));
-        renderMatrix();
-      });
-
-      document.getElementById("btn-collapse-all").addEventListener("click", () => {
-        state.expandedCategories.clear();
-        renderMatrix();
-      });
-
-      // 手機/平板篩選器收合切換
-      const btnToggle = document.getElementById("btn-toggle-filter");
-      const filterPanel = document.getElementById("filter-sidebar-panel");
-      const toggleLabel = document.getElementById("filter-toggle-label");
-      btnToggle.addEventListener("click", () => {
-        const isHidden = filterPanel.classList.toggle("hidden");
-        btnToggle.setAttribute("aria-expanded", String(!isHidden));
-        toggleLabel.textContent = isHidden ? "展開篩選" : "收合篩選";
-      });
-
-      window.addEventListener("resize", () => {
-        if (leafletMapInstance) {
-          leafletMapInstance.invalidateSize();
-        }
-      });
-    });
-  </script>
 </body>
 </html>

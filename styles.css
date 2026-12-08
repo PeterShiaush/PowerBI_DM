@@ -1,0 +1,95 @@
+:root {
+  --air-white-bg: #faf9f7;
+  --air-white-surface: #ffffff;
+  --air-ink: #1e293b;
+  --air-muted: #64748b;
+  --air-border: rgba(30, 41, 59, 0.08);
+  --air-accent: #4f46e5;
+  --air-peak: #dc2626;
+}
+
+body {
+  font-family: "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+  background: linear-gradient(180deg, #faf9f7 0%, #f5f7fa 60%, #f8fafc 100%);
+  color: var(--air-ink);
+  overflow-x: hidden;
+}
+
+.hero-main-title {
+  font-size: clamp(1.25rem, 2.2vw, 1.85rem);
+}
+
+.pbi-visual-title {
+  font-size: clamp(1.05rem, 1.35vw, 1.33rem); /* 約 16pt 視覺標題層級 */
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* 2026 Pantone 輕盈空氣感卡片：柔白表面 + 寬鬆留白 + 柔和擴散陰影 */
+.pop-card {
+  background: var(--air-white-surface);
+  border: 1px solid var(--air-border);
+  box-shadow:
+    0 8px 24px -8px rgba(15, 23, 42, 0.05),
+    0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pop-card:hover {
+  border-color: rgba(79, 70, 229, 0.18);
+  box-shadow:
+    0 14px 30px -10px rgba(15, 23, 42, 0.08),
+    0 4px 10px -2px rgba(15, 23, 42, 0.04);
+}
+
+/* 平靜清晰的柔和白頂部標題條 */
+.hero-banner {
+  background: linear-gradient(120deg, rgba(241, 245, 249, 0.94) 0%, rgba(250, 249, 247, 0.96) 55%, rgba(238, 242, 255, 0.94) 100%);
+  backdrop-filter: blur(10px);
+  color: var(--air-ink);
+  border-bottom: 1px solid var(--air-border);
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+}
+
+/* 灰階底圖濾鏡（預設啟用，切換標準街道圖時移除） */
+.leaflet-tile-pane.grayscale-tiles img {
+  filter: grayscale(100%) contrast(98%) brightness(105%);
+}
+
+/* 極簡柔和資料橫條 */
+.data-bar-track {
+  position: relative;
+  height: 20px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+  overflow: hidden;
+  min-width: 110px;
+}
+
+.data-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #6366f1 0%, #818cf8 100%);
+  transition: width 0.3s ease;
+}
+
+.data-bar-fill-sub {
+  height: 100%;
+  border-radius: 9999px;
+  background: #94a3b8;
+  opacity: 0.75;
+  transition: width 0.3s ease;
+}
+
+/* 觸控友善高度 */
+.touch-btn {
+  min-height: 44px;
+}
+
+#qrcode-box img,
+#qrcode-box canvas {
+  display: block;
+  margin: 0 auto;
+  border-radius: 10px;
+}
